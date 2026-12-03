@@ -106,6 +106,7 @@ The package vendors official NIST ACVP test vectors under `tests/vectors/`:
 
 ```bash
 # Run all tests
+python3 scripts/fetch_vectors.py   # once: pinned corpus into ~/.cache/pqc-vectors
 pytest tests/ -q
 
 # Run with statement coverage report

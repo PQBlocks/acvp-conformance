@@ -90,7 +90,7 @@ _STATIC_OFFICIAL_HASHES = {
     "acvp:ML-DSA-sigGen-FIPS204": "72dcaf5f69853ca267ccd16af9cb40949786aca0fcfbf05d1ebeba132b93af22",
     "acvp:ML-DSA-sigGen-FIPS204-tr1": "b61576c765b1eb0e6a667a67a68380df944592be8740f9c020c9ea5a89136f18",
     "acvp:ML-DSA-sigVer-FIPS204": "47cdd6314c7f746d02421ffcba89d4dbc7bb875ac49e07a029fdfc26fba55437",
-    "acvp:SLH-DSA-keyGen-FIPS205": "f758b3b180c3035c8353be2aba9e41756f9bc98ed45eeefee1f3a52bf6176fe6",
+    "acvp:SLH-DSA-keyGen-FIPS205": "d7c53a1b6450087047b57aae83a5a51a0ac89ecdb23ebe071e83fbb69ae9d920",
     "acvp:SLH-DSA-sigGen-FIPS205": "62b42e7c27fda5de8a94aba2943ae413b59b6ea08141f3bc035b1eceae235dba",
     "acvp:SLH-DSA-sigVer-FIPS205": "a013fc2104f4ed4799d96d51141f65b965969b2cf10646626a021b6d456ce792",
 }

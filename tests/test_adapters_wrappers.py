@@ -78,6 +78,9 @@ class TestWrapperModuleLayout:
     def test_wrapper_module_exists(self, module_name):
         import importlib
 
+        if module_name in ("pqcrypto", "oqs_python"):  # optional backends
+            pytest.importorskip("oqs" if module_name == "oqs_python" else module_name)
+
         mod = importlib.import_module(f"pqblocks_acvp.adapters.{module_name}")
         assert mod is not None
 
@@ -93,6 +96,9 @@ class TestWrapperModuleLayout:
     )
     def test_wrapper_class_exposed(self, module_name, class_name):
         import importlib
+
+        if module_name in ("pqcrypto", "oqs_python"):  # optional backends
+            pytest.importorskip("oqs" if module_name == "oqs_python" else module_name)
 
         mod = importlib.import_module(f"pqblocks_acvp.adapters.{module_name}")
         assert hasattr(mod, class_name), (
