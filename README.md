@@ -25,7 +25,7 @@ print(f"Executed {rep.total_attempted} cases: {rep.passed} passed (denominator v
 
 ---
 
-## Architecture & Data Flow
+## Architecture
 
 ```mermaid
 flowchart TD
@@ -68,6 +68,35 @@ flowchart TD
     Harness --> Taxonomy
     Taxonomy --> O1 & O2 & O3 & O4 & O5
     O1 & O2 & O3 & O4 & O5 --> R1 & R2 & R3
+```
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Caller as "Caller / CLI (runner.py)"
+    participant Parser as "ACVPParser (parser.py)"
+    participant Harness as "ConformanceHarness (harness.py)"
+    participant Adapter as "BasePQCAdapter (adapters/)"
+    participant Classifier as "TaxonomyClassifier (taxonomy.py)"
+    participant Report as "ConformanceReport"
+
+    Caller->>Parser: "parse_file(path) / build_golden_session()"
+    Parser-->>Caller: "ACVPTestSession (groups, TestCases)"
+    Caller->>Harness: "run_session(session)"
+    loop "For each TestCase in session.groups"
+        Harness->>Adapter: "run(test_case, timeout_s=5.0)"
+        Adapter->>Adapter: "supports_algorithm(parameter_set, function)"
+        alt "Unsupported algorithm or key format"
+            Adapter-->>Harness: "ExecutionResult(UNSUPPORTED_OPERATION)"
+        else "Supported operation"
+            Adapter->>Adapter: "execute_case(test_case)"
+            Adapter->>Classifier: "classify(actual, expected, exit_code, error_msg, validation_rejected)"
+            Classifier-->>Adapter: "PASS | DVR | ADAPTER_INVOCATION_ERROR | MISMATCH"
+            Adapter-->>Harness: "ExecutionResult"
+        end
+    end
+    Harness->>Report: "Aggregate counts and verify denominator_verified"
+    Report-->>Caller: "Dict[adapter_name, ConformanceReport]"
 ```
 
 ---
