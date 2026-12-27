@@ -1,7 +1,7 @@
 # pqblocks-acvp
 
 [![PyPI version](https://img.shields.io/pypi/v/pqblocks-acvp.svg)](https://pypi.org/project/pqblocks-acvp/)
-[![Docs](https://img.shields.io/badge/docs-pqblocks.github.io-059669.svg)](https://pqblocks.github.io/packages/acvp/)
+[![Docs](https://img.shields.io/badge/docs-docs.pqblocks.org-059669.svg)](https://docs.pqblocks.org/packages/acvp/)
 
 NIST ACVP conformance harness for FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA), with a pure-Python reference oracle (kyber-py, dilithium-py) and partial adapters for pyca/cryptography (pure ML-DSA sigVer) and liboqs (ML-KEM decapsulation), plus a Go placeholder.
 Use it when evaluating and verifying post-quantum cryptography implementations against official NIST ACVP test corpora without denominator shrinkage.
@@ -120,7 +120,7 @@ Most conformance testing scripts suffer from favorable-case attrition: when a ta
 pip install git+https://github.com/PQBlocks/acvp-conformance
 ```
 
-Package & documentation: [PyPI (`pqblocks-acvp`)](https://pypi.org/project/pqblocks-acvp/) · [PQBlocks Docs](https://pqblocks.github.io/packages/acvp/)
+Package & documentation: [PyPI (`pqblocks-acvp`)](https://pypi.org/project/pqblocks-acvp/) · [PQBlocks Docs](https://docs.pqblocks.org/packages/acvp/)
 
 Optional dependencies:
 - For `pyca/cryptography` adapter: `pip install "cryptography>=47.0.0"`
